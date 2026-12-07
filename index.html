@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Inteligente · Decisiones e IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <aside class="side">
+    <a class="brand" href="../index.html" aria-label="Campus Inteligente, ir al inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.500v17L20 37 5 28.500v-17z" fill="rgba(63,216,189,.1)" stroke="#3fd8bd" stroke-width="1.6"/><path d="m21.500 11-6.500 11h5l-1.500 7.500L27 18.500h-5z" fill="#3fd8bd"/></svg>
+      <div>Campus Inteligente<small>Decisiones e IA</small></div>
+    </a>
+    <nav class="nav" id="nav" aria-label="Vistas">
+      <button data-v="dec"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Decisiones</span></button>
+      <button data-v="ia"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>IA de presencia</span><span class="badge" id="nbIa" hidden>0</span></button>
+    </nav>
+    <a class="btn ghost sm back" href="../index.html#resumen"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>Volver al campus</span></a>
+    <div class="sfoot">
+      <span class="live"><i></i>Simulación activa</span>
+      <span>Datos de ejemplo en tu navegador</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <div class="ttl"><h2 id="tit">Panel de decisiones</h2><p id="sub">Ahorro de energía y costos por semana, mes y año</p></div>
+      <span class="clock mono" id="clock"></span>
+    </header>
+
+    <div class="views">
+      <!-- ============ PANEL DE DECISIONES ============ -->
+      <section class="view" id="v-dec" aria-label="Panel de decisiones">
+        <div class="card ctrl">
+          <div class="ctl">
+            <span class="lab">Periodo</span>
+            <div class="seg" role="group" aria-label="Periodo de análisis">
+              <button data-per="sem" aria-pressed="false">Semana</button>
+              <button data-per="mes" aria-pressed="true">Mes</button>
+              <button data-per="anio" aria-pressed="false">Año</button>
+            </div>
+          </div>
+          <label class="ctl">
+            <span class="lab">Meta de ahorro de energía <b id="metaV">15 %</b></span>
+            <input type="range" id="meta" min="5" max="35" step="1" value="15">
+          </label>
+          <label class="ctl">
+            <span class="lab">Nivel de adopción <b id="adoptV">85 %</b></span>
+            <input type="range" id="adopt" min="40" max="100" step="5" value="85">
+            <span class="hint">Qué parte del potencial se logra en la práctica.</span>
+          </label>
+          <div class="ctl acts">
+            <button class="btn pri sm" id="bPlan"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Armar plan hacia la meta</button>
+            <button class="btn ghost sm" id="bCsv"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="banner" id="dBanner" aria-live="polite"></div>
+        <div class="kpis" id="dKpis"></div>
+
+        <div class="g2">
+          <div class="card">
+            <div class="ch-h"><h3 id="hBars">Consumo</h3><span class="sub2" id="sBars"></span></div>
+            <div class="cw"><canvas class="chart" id="chBars" role="img" aria-label="Gráfica de barras: consumo actual contra consumo con las medidas seleccionadas"></canvas><div class="tip" id="tip" hidden></div></div>
+            <div class="lg"><span><i class="lb1"></i>Consumo actual</span><span><i class="lb2"></i>Con las medidas elegidas</span></div>
+          </div>
+          <div class="card">
+            <div class="ch-h"><h3>Recuperación de la inversión</h3><span class="sub2">Ahorro acumulado, 24 meses</span></div>
+            <canvas class="chart" id="chFlow" role="img" aria-label="Línea del ahorro neto acumulado en 24 meses"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ch-h"><h3>Medidas de ahorro</h3><span class="sub2" id="sTab">Marca las que quieras aplicar; los números se recalculan</span></div>
+          <div class="twrap"><table class="tbl" id="tbl"><thead><tr><th class="ck"><span class="sr">Aplicar</span></th><th>Medida</th><th class="num" id="thAh">Ahorro</th><th class="num">Inversión</th><th class="num">Retorno</th><th>Esfuerzo</th><th>Prioridad</th></tr></thead><tbody></tbody></table></div>
+          <p class="legend2">Las medidas de una misma categoría se traslapan, por eso el total no es la suma exacta de cada fila.</p>
+        </div>
+
+        <div class="g2">
+          <div class="card">
+            <div class="ch-h"><h3>Dónde se va la energía</h3><span class="sub2" id="sCat"></span></div>
+            <div id="cats"></div>
+            <div class="lg"><span><i class="lb1"></i>Actual</span><span><i class="lb2"></i>Con medidas</span></div>
+          </div>
+          <div class="card ia-tile" id="iaTile"></div>
+        </div>
+      </section>
+
+      <!-- ============ IA DE PRESENCIA ============ -->
+      <section class="view" id="v-ia" hidden aria-label="IA de presencia en aulas y salas de cómputo">
+        <div class="note-priv">
+          <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+          <p><b>Simulación.</b> No se usa ninguna cámara real ni se guardan imágenes. La IA solo cuenta personas por espacio; no identifica rostros ni nombres.</p>
+        </div>
+        <div class="kpis" id="iKpis"></div>
+
+        <div class="g2b ia-top">
+          <div class="card viewer">
+            <div class="ch-h"><h3 id="vTit">Aula 101</h3><span class="sub2" id="vSub"></span></div>
+            <div class="vcv"><canvas id="cvBig" role="img" aria-label="Vista simulada de la cámara del espacio seleccionado, con personas detectadas"></canvas></div>
+            <div class="vtools" role="group" aria-label="Capas de la vista">
+              <button class="btn sm" id="tBox" aria-pressed="true">Detecciones</button>
+              <button class="btn sm" id="tHeat" aria-pressed="false">Mapa de calor</button>
+              <button class="btn sm" id="tEq" aria-pressed="true">Equipos</button>
+            </div>
+            <dl class="vinfo" id="vInfo"></dl>
+            <div class="vctl" id="vCtl"></div>
+          </div>
+
+          <div class="card recs-c">
+            <div class="ch-h"><h3>Recomendaciones de la IA</h3><span class="chip" id="rCount">0</span></div>
+            <div class="recs" id="recs" aria-live="polite"></div>
+            <div class="actions"><button class="btn pri sm" id="bAll"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Aplicar las acciones seguras</button></div>
+            <h4 class="sh">Acciones aplicadas</h4>
+            <ul class="hist" id="hist"><li class="muted">Aún no se aplica ninguna acción.</li></ul>
+          </div>
+        </div>
+
+        <div class="g2b">
+          <div class="card">
+            <div class="ch-h"><h3>Aulas y salas de cómputo</h3><span class="sub2">Toca un espacio para verlo en detalle</span></div>
+            <div class="rooms" id="rooms"></div>
+          </div>
+          <div class="card chat">
+            <div class="ch-h"><h3>Pregúntale a la IA</h3><span class="sub2">Responde con lo que ve ahora</span></div>
+            <div id="ms" role="log" aria-live="polite"></div>
+            <div class="chips" id="cc"></div>
+            <form class="ci" id="cf"><input id="ct" placeholder="Ej.: ¿qué aulas están vacías?" autocomplete="off" aria-label="Mensaje para la IA"><button class="btn pri sm" type="submit" aria-label="Enviar"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/decisiones.js"></script>
+<script src="js/ia.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
